@@ -1,0 +1,115 @@
+{
+  "name": "PancakeFlip",
+  "author": "mrtruebeliever",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Pancake Flip",
+    "uuid": "fe9c3a31-93e0-468a-94d9-f48ba76ae176",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "manifestVersion": 2,
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "WALL_TOP",
+          "file": "images/wall_top.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "WALL_BOTTOM",
+          "file": "images/wall_bottom.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "STOVE",
+          "file": "images/stove.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "CHEF_HEAD",
+          "file": "images/chef_head.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "CHEF_HAT",
+          "file": "images/chef_hat.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "CHEF_BODY",
+          "file": "images/chef_body.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "CAT",
+          "file": "images/cat.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "LAMP",
+          "file": "images/lamp.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEMS",
+          "file": "images/items.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_BUNNY",
+          "file": "images/guest_bunny.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_BEAR",
+          "file": "images/guest_bear.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_FROG",
+          "file": "images/guest_frog.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_PENGUIN",
+          "file": "images/guest_penguin.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_ELEPHANT",
+          "file": "images/guest_elephant.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_UNICORN",
+          "file": "images/guest_unicorn.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "GUEST_DINO",
+          "file": "images/guest_dino.png"
+        }
+      ]
+    }
+  }
+}

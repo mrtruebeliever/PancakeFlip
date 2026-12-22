@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0
+
+- First version: pour, bake, flip pancakes with your wrist (or the UP button),
+  decorate them and serve them. Just Bake mode where nothing can go wrong, and
+  Orders with seven guests, two pans, stars, combos and a high score. Twelve
+  guests, toppings and pans to unlock. Time 2 and Round 2.
