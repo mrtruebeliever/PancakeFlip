@@ -146,6 +146,7 @@ void stove_leave(void) {
 int stove_flips(void) { return sel()->st == PN_EMPTY ? 0 : sel()->cake.flips; }
 
 int stove_cam(void) { return s_cam / 16; }
+void stove_release(void) { s_charge = 0; }
 bool stove_busy(void) {
   for (int i = 0; i < s_n; i++) if (s_pan[i].st == PN_BAKE) return true;
   return false;

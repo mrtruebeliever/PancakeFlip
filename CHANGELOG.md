@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- Pausing with UP held down no longer makes the pancake fly by itself afterwards.
+- BACK works again on the CLOSED screen after a pause.
+- A swinging arm no longer keeps a forgotten game open.
+- Leaving between two days no longer brings an extra guest.
+- The best score fits on the options screen of the Pebble Round 2.
+
 ## 1.1.1
 
 - The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.

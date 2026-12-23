@@ -114,6 +114,7 @@ void stove_touch(int kind, int x, int y);      // 0 down, 1 move, 2 up
 void stove_flip(int power, int side, bool wrist);
 int stove_flips(void);                         // how often the pancake in the chosen pan was flipped
 int stove_cam(void);                           // how far the camera is up
+void stove_release(void);                      // UP counts as let go, without a flip
 bool stove_busy(void);                         // a flip now would do something
 
 void plate_enter(void);

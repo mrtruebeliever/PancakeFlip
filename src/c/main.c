@@ -192,6 +192,10 @@ static void start(Mode m) {
   if (m == M_ORDERS && (!g_save.day || !g_save.hearts)) {
     g_save.day = 1; g_save.nr = 0; g_save.hearts = 3; g_save.combo = 0; g_save.score = 0;
   }
+  else if (m == M_ORDERS && g_save.nr >= day_guests(g_save.day)) {   // left on the screen between two days
+    if (g_save.day < 99) g_save.day++;
+    g_save.nr = 0; g_save.hearts = clamp(g_save.hearts + 1, 1, 3);
+  }
   new_round();
 }
 
@@ -328,7 +332,7 @@ static void options_draw(void) {
   snprintf(b, sizeof(b), "%d", g_save.stars);
   text_l(b, CX - U(48), y, U(12), WHITE, INK);
   snprintf(b, sizeof(b), "TOP %d", (int)g_save.high);
-  text_l(b, CX - U(4), y, U(12), RGB(1, 3, 3), INK);
+  text_l(b, CX - PBL_IF_ROUND_ELSE(U(16), U(4)), y, U(12), RGB(1, 3, 3), INK);
 }
 
 static void rays(int cx, int cy, col a, col b) {
@@ -419,7 +423,7 @@ static void accel_handler(AccelData *d, uint32_t n) {
 #ifdef GAME_TEST
       APP_LOG(APP_LOG_LEVEL_INFO, "wrist flip: power %d side %d", f.power, f.side);
 #endif
-      s_idle = 0;
+      if (!wait && stove_busy()) s_idle = 0;       // a swinging arm is not a cook
       if (!wait) stove_flip(f.power, f.side, true);
     }
   }
@@ -544,7 +548,7 @@ static void layer_paint(Layer *layer, GContext *ctx) {
 // ---------------------------------------------------------------------------
 // Input
 // ---------------------------------------------------------------------------
-static void resume(void) { G.paused = false; s_last = now_ms(); s_new_level = true; }
+static void resume(void) { stove_release(); G.paused = false; s_last = now_ms(); s_new_level = true; }
 
 static void press(int b, bool down) {              // 0 up, 1 select, 2 down
   if (G.paused) { if (down && b == 1) resume(); return; }
@@ -582,7 +586,7 @@ static void back_click(ClickRecognizerRef r, void *ctx) {
   flip_press();
   if (G.scene == SC_TITLE && !changing()) window_stack_pop(true);
   else if (G.scene == SC_OPTIONS) { G.scene = SC_TITLE; sfx(S_MENU); }
-  else if (G.scene == SC_OVER) after_over();
+  else if (G.scene == SC_OVER) { G.paused = false; s_last = now_ms(); after_over(); }
   else if (G.paused) { G.paused = false; s_last = now_ms(); s_wipe = 0; save_store(); go(SC_TITLE); }
   else { G.paused = true; G.held = false; snd_stop(); }
 }
