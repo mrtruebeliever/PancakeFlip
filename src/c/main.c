@@ -1,5 +1,6 @@
 #include "game.h"
 #include "glance.h"
+#include "player.h"
 
 // ---------------------------------------------------------------------------
 // Pancake Flip - for the Pebble Time 2 (emery) and Pebble Round 2 (gabbro).
@@ -533,6 +534,13 @@ static void layer_update(Layer *layer, GContext *ctx) {
 #endif
 }
 
+// Drawing takes long: the sound must not run dry meanwhile.
+static void layer_paint(Layer *layer, GContext *ctx) {
+  player_poll();
+  layer_update(layer, ctx);
+  player_poll();
+}
+
 // ---------------------------------------------------------------------------
 // Input
 // ---------------------------------------------------------------------------
@@ -653,7 +661,7 @@ static void init(void) {
   window_set_click_config_provider(s_window, click_config);
   Layer *root = window_get_root_layer(s_window);
   s_layer = layer_create(layer_get_bounds(root));
-  layer_set_update_proc(s_layer, layer_update);
+  layer_set_update_proc(s_layer, layer_paint);
   layer_add_child(root, s_layer);
   accel_data_service_subscribe(5, accel_handler);
   accel_service_set_sampling_rate(ACCEL_SAMPLING_100HZ);
@@ -676,8 +684,8 @@ static void glance_update(void) {
 }
 
 static void deinit(void) {
+  player_end();
   if (s_timer) app_timer_cancel(s_timer);
-  snd_stop();
   touch_service_unsubscribe();
   app_focus_service_unsubscribe();
   accel_data_service_unsubscribe();

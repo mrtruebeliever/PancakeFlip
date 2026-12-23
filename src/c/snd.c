@@ -1,4 +1,5 @@
 #include "snd.h"
+#include "player.h"
 
 // Pitches stay at A4 (69) and up: a watch speaker barely moves air below
 // about 400 Hz. GAME_MUTE=1 pebble build never touches the speaker, for the
@@ -7,7 +8,7 @@
 uint8_t g_volume = 2;
 bool g_vibes = true;
 
-// speaker_play_tracks() can play several voices at once: see Keitje/src/c/snd.c.
+// player_play() can play several voices at once.
 
 #define SI SpeakerWaveformSine
 #define SQ SpeakerWaveformSquare
@@ -60,6 +61,7 @@ static uint32_t now_ms(void) {
   return (uint32_t)s * 1000 + ms;
 }
 
+static const uint8_t TOP[4] = {0, 28, 56, 80};
 static uint32_t s_until;
 static uint8_t s_level;
 
@@ -72,7 +74,6 @@ static bool enabled(void) {
 }
 
 void sfx(Sfx s) {
-  static const uint8_t V[4] = {0, 28, 56, 80};
   const Def *d = &DEFS[s];
   uint32_t now = now_ms();
   if (!enabled()) return;
@@ -81,7 +82,7 @@ void sfx(Sfx s) {
   for (int i = 0; i < d->count; i++) len += d->n[i].duration_ms;
   s_until = now + len;
   s_level = d->level;
-  speaker_play_notes(d->n, d->count, V[g_volume & 3]);
+  player_notes(d->n, d->count, TOP[g_volume & 3], TOP[g_volume & 3], 1);
 }
 
 // Butter in a hot pan: a loop of noise with pops, in short pieces of changing
@@ -95,7 +96,7 @@ void snd_sizzle(int hot) {
   uint32_t now = now_ms();
   if (!enabled()) return;
   if (!hot) {
-    if ((int32_t)(s_sizzle_until - now) > 0 && (int32_t)(s_until - now) <= 0) speaker_stop();
+    if ((int32_t)(s_sizzle_until - now) > 0 && (int32_t)(s_until - now) <= 0) player_stop();
     s_sizzle_until = now;
     return;
   }
@@ -123,16 +124,14 @@ void snd_sizzle(int hot) {
   for (int i = 0; i < 4; i++) song[i] = (SpeakerNote){UP[i], SI, 90, 70, 0};
   t[0] = (SpeakerTrack){bed, 8, &smp};
   t[1] = (SpeakerTrack){song, 4, NULL};
-  speaker_play_tracks(t, hot > 1 ? 2 : 1, V[g_volume & 3]);
+  player_play(t, hot > 1 ? 2 : 1, V[g_volume & 3], TOP[g_volume & 3], 1);
   s_level = 0;
   s_sizzle_until = now + len;
 }
 
 void snd_stop(void) {
   s_until = now_ms();
-#ifndef GAME_MUTE
-  speaker_stop();
-#endif
+  player_stop();
 }
 
 void buzz(int ms) {
