@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Under the name in the app menu: your best score, or the day that is waiting for you.
+
 ## 1.0.0
 
 - First version: pour, bake, flip pancakes with your wrist (or the UP button),

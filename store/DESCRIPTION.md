@@ -34,6 +34,7 @@ FEATURES
 • Wrist sensitivity you can set, or switch off to play with buttons only.
 • Made for the Pebble Time 2; also runs on the Pebble Round 2, without sound.
 • Works offline, no phone app or account needed.
+• Under the name in the app menu: your best score, or the day that is waiting for you.
 
 **Category:** Games
 **Icons:** store/icon-80.png, store/icon-144.png

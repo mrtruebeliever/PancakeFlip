@@ -1,4 +1,5 @@
 #include "game.h"
+#include "glance.h"
 
 // ---------------------------------------------------------------------------
 // Pancake Flip - for the Pebble Time 2 (emery) and Pebble Round 2 (gabbro).
@@ -665,6 +666,15 @@ static void init(void) {
   s_timer = app_timer_register(TICK_MS, tick, NULL);
 }
 
+// The line under the name in the app menu.
+static void glance_update(void) {
+  char b[40] = "";
+  if (g_save.day && g_save.hearts && (g_save.day > 1 || g_save.nr)) snprintf(b, sizeof(b), "Day %d is waiting", g_save.day);
+  else if (g_save.high) snprintf(b, sizeof(b), "Best: %ld", (long)g_save.high);
+  else if (g_save.stars) snprintf(b, sizeof(b), g_save.stars == 1 ? "%d star" : "%d stars", g_save.stars);
+  glance_set(b);
+}
+
 static void deinit(void) {
   if (s_timer) app_timer_cancel(s_timer);
   snd_stop();
@@ -672,6 +682,7 @@ static void deinit(void) {
   app_focus_service_unsubscribe();
   accel_data_service_unsubscribe();
   save_store();
+  glance_update();
   leave();
   bmp_free(&g_wall[0]);
   bmp_free(&g_wall[1]);
